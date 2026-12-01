@@ -1,0 +1,12 @@
+# Publishes this branch (pages) as the project site on GitLab Pages.
+# The main branch has no CI; only this branch does.
+pages:
+  image: alpine:3.21
+  script:
+    - mkdir -p public
+    - cp -r index.html assets .nojekyll public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "pages"

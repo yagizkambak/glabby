@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>glabby</title>
+<meta name="description" content="glabby is a keyboard-first terminal UI for GitLab: pipelines and their graph, live job logs, merge requests, deployments, packages and container images.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+/* Layout: one centred 1120px column; hero = claim + install box beside a framed screenshot; the app's own charcoal-orange theme carries the page. */
+:root {
+  --bg: #171321;         /* charcoal, the app's background */
+  --bg-2: #1f1a2b;       /* raised surface */
+  --line: #3a3241;       /* borders */
+  --fg: #ecebef;         /* text */
+  --dim: #9d9ca3;        /* secondary text */
+  --accent: #fc6d26;     /* GitLab orange, the app's accent */
+  --on-accent: #1a0f08;
+  --ctx: #a989f5;        /* the app's context badge */
+  --ok: #62d394; --fail: #f2707a; --run: #6cb2f5;
+  --kbd-bg: #2e2434;
+  --shadow: 0 24px 60px -20px rgba(0,0,0,.6);
+  --f-display: "Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #faf9fb; --bg-2: #ffffff; --line: #e2dfe6; --fg: #1d1724; --dim: #5f5b66;
+    --accent: #e2591a; --on-accent: #ffffff; --ctx: #6e49cb;
+    --ok: #1f8a51; --fail: #c7303d; --run: #1f6fc4; --kbd-bg: #f0edf3;
+    --shadow: 0 24px 60px -24px rgba(40,20,60,.35);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #faf9fb; --bg-2: #ffffff; --line: #e2dfe6; --fg: #1d1724; --dim: #5f5b66;
+  --accent: #e2591a; --on-accent: #ffffff; --ctx: #6e49cb;
+  --ok: #1f8a51; --fail: #c7303d; --run: #1f6fc4; --kbd-bg: #f0edf3;
+  --shadow: 0 24px 60px -24px rgba(40,20,60,.35);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+code, kbd, pre { font-family: var(--f-mono); }
+kbd { display: inline-block; min-width: 1.6em; padding: .05em .45em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--kbd-bg); font-size: .85em; text-align: center; line-height: 1.5; color: var(--fg); }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+/* logo per theme */
+.logo-light { display: none; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .logo-dark { display: none; } :root:not([data-theme="dark"]) .logo-light { display: block; } }
+:root[data-theme="light"] .logo-dark { display: none; }
+:root[data-theme="light"] .logo-light { display: block; }
+
+/* header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.bar img { height: 26px; width: auto; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; font-size: .95rem; }
+nav a { text-decoration: none; color: var(--dim); }
+nav a:hover { color: var(--fg); }
+nav .ext { color: var(--fg); }
+@media (max-width: 640px) { nav .opt { display: none; } }
+
+/* hero */
+.hero { padding-block: 64px 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(2.3rem, 1.6rem + 2.8vw, 3.6rem); font-weight: 700; line-height: 1.05; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { margin-top: 18px; color: var(--dim); font-size: 1.08rem; max-width: 34em; }
+.cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); font-size: .95rem; }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn:hover { border-color: var(--accent); }
+.meta { margin-top: 14px; font-size: .85rem; color: var(--dim); font-family: var(--f-mono); }
+.shot { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: #171321; }
+.shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-block: 40px 24px; gap: 32px; } }
+
+/* install box */
+.install { margin-top: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); overflow: hidden; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { font: 500 .85rem var(--f-mono); color: var(--dim); background: none; border: 0; padding: 10px 14px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.cmd { display: flex; align-items: flex-start; gap: 10px; padding: 14px; }
+.cmd pre { margin: 0; flex: 1; min-width: 0; overflow-x: auto; font-size: .85rem; line-height: 1.7; }
+.cmd pre .p { color: var(--accent); user-select: none; }
+.cmd pre .c { color: var(--dim); }
+.copy { flex: none; font: 500 .75rem var(--f-mono); color: var(--dim); background: var(--kbd-bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
+.copy:hover { color: var(--fg); }
+
+/* sections */
+section { padding-block: 72px; border-top: 1px solid var(--line); }
+.head { display: grid; gap: 10px; max-width: 46em; margin-bottom: 36px; }
+.head p { color: var(--dim); }
+
+/* highlights */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
+.feat { display: grid; gap: 8px; align-content: start; }
+.feat p { color: var(--dim); font-size: .97rem; }
+.feat .keys { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+/* tour */
+.tour { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: start; }
+.steps { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.steps button { width: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; padding: 14px 16px; background: none; border: 1px solid transparent; border-radius: 10px; color: var(--fg); cursor: pointer; font: inherit; }
+.steps button:hover { background: var(--bg-2); }
+.steps button[aria-selected="true"] { background: var(--bg-2); border-color: var(--line); }
+.steps .k { grid-row: span 2; }
+.steps .t { font-weight: 600; font-family: var(--f-display); }
+.steps .d { color: var(--dim); font-size: .92rem; grid-column: 2; }
+@media (max-width: 900px) { .tour { grid-template-columns: 1fr; } }
+
+/* screens table */
+.screens { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; min-width: 560px; }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 .75rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); background: var(--bg-2); }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td code { color: var(--ctx); white-space: nowrap; }
+td:last-child { color: var(--dim); }
+
+/* trust */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+.two ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--dim); display: grid; gap: 6px; }
+.two li::marker { color: var(--accent); }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; color: var(--dim); font-size: .88rem; }
+.foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.foot img { height: 22px; width: auto; margin-bottom: 10px; }
+.foot nav { gap: 18px; }
+.legal { margin-top: 18px; max-width: 60em; }
+.author { margin-top: 6px; }
+.author a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shot img { transition: opacity .25s ease; }
+}
+</style>
+
+<meta property="og:title" content="glabby">
+<meta property="og:description" content="A keyboard-first terminal UI for GitLab.">
+<meta property="og:image" content="assets/graph.png">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="#top" aria-label="glabby home">
+      <img class="logo-dark" src="assets/glabby-logotype-white.png" alt="glabby">
+      <img class="logo-light" src="assets/glabby-logotype-black.png" alt="glabby">
+    </a>
+    <nav aria-label="Main">
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#install">Install</a>
+      <a class="opt" href="https://gitlab.com/yagizkambak/glabby/-/wikis/home">Docs</a>
+      <a class="ext" href="https://gitlab.com/yagizkambak/glabby">GitLab</a>
+      <a class="ext" href="https://github.com/yagizkambak/glabby">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Open source · Apache 2.0</p>
+      <h1 style="margin-top:12px">GitLab, in your terminal. <em>Keyboard first.</em></h1>
+      <p class="lede">Pipelines and their graph, live job logs, merge requests, deployments, packages and container images in one terminal. Read them and act on them without reaching for the mouse.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://gitlab.com/yagizkambak/glabby/-/releases">Download v1.0.0</a>
+        <a class="btn" href="https://gitlab.com/yagizkambak/glabby">View source</a>
+      </div>
+      <div class="install" id="install-box">
+        <div class="tabs" role="tablist" aria-label="Install method">
+          <button role="tab" id="tab-go" aria-selected="true" data-cmd="go">go install</button>
+          <button role="tab" id="tab-bin" aria-selected="false" data-cmd="bin">binary</button>
+          <button role="tab" id="tab-docker" aria-selected="false" data-cmd="docker">docker</button>
+        </div>
+        <div class="cmd">
+          <pre id="cmd-text"></pre>
+          <button class="copy" id="copy-btn" type="button">copy</button>
+        </div>
+      </div>
+      <p class="meta">Linux · macOS · Windows &nbsp;·&nbsp; amd64 · arm64 &nbsp;·&nbsp; gitlab.com and self-managed</p>
+    </div>
+    <div class="shot"><img id="hero-shot" src="assets/graph.png" alt="glabby showing a failed pipeline: stages, the failed unit job, its timeline and details" width="1736" height="1060"></div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Why glabby</p>
+        <h2>Built for the pages you keep open all day</h2>
+      </div>
+      <div class="grid">
+        <div class="feat">
+          <div class="keys"><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></div>
+          <h3>Pipelines at a glance</h3>
+          <p>Stages or the <code>needs</code> graph, what a job waits for and what waits for it, a timeline with queue and run time, and upstream and downstream pipelines.</p>
+        </div>
+        <div class="feat">
+          <div class="keys"><kbd>f</kbd><kbd>/</kbd><kbd>space</kbd></div>
+          <h3>Live job logs</h3>
+          <p>Follow a running job, fold its sections, search and copy lines. The log is one key away from the graph.</p>
+        </div>
+        <div class="feat">
+          <div class="keys"><kbd>r</kbd><kbd>c</kbd><kbd>p</kbd></div>
+          <h3>Act where you read</h3>
+          <p>Retry, cancel and play; approve and merge; roll back a deployment. Every write asks first, and a read-only token turns writes off.</p>
+        </div>
+        <div class="feat">
+          <div class="keys"><kbd>:</kbd><kbd>tab</kbd></div>
+          <h3>One palette for everything</h3>
+          <p>Press <kbd>:</kbd> to jump to pipelines, merge requests, environments, jobs, schedules, runners, packages or images.</p>
+        </div>
+        <div class="feat">
+          <div class="keys"><kbd>:ratelimit</kbd></div>
+          <h3>Gentle on the API</h3>
+          <p>Only the screen on top polls, polling slows down as your rate limit shrinks, and one GraphQL query replaces many REST calls.</p>
+        </div>
+        <div class="feat">
+          <div class="keys"><kbd>:contexts</kbd></div>
+          <h3>Many servers, one tool</h3>
+          <p>kubectl-style contexts for gitlab.com and self-managed GitLab, each with its own project and registry host.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tour">
+    <div class="wrap tour">
+      <div>
+        <div class="head" style="margin-bottom:20px">
+          <p class="eyebrow">From list to log</p>
+          <h2>Two keys to the failing line</h2>
+        </div>
+        <ol class="steps" role="tablist" aria-label="Screens">
+          <li><button role="tab" id="step-pl" aria-selected="false" data-shot="pipelines"><span class="k"><kbd>:pl</kbd></span><span class="t">Pipelines</span><span class="d">Status, ref, stages and duration for every pipeline. Filter by ref, status, source or author.</span></button></li>
+          <li><button role="tab" id="step-graph" aria-selected="true" data-shot="graph"><span class="k"><kbd>enter</kbd></span><span class="t">Graph and timeline</span><span class="d">The failed job is marked; the timeline shows how long it queued and ran.</span></button></li>
+          <li><button role="tab" id="step-log" aria-selected="false" data-shot="log"><span class="k"><kbd>enter</kbd></span><span class="t">Job log</span><span class="d">Sections with their durations, the failing test, and the exit code at the end.</span></button></li>
+          <li><button role="tab" id="step-registry" aria-selected="false" data-shot="registry"><span class="k"><kbd>:cr</kbd></span><span class="t">Container images</span><span class="d">Repositories with tag counts; open one to copy <code>docker pull</code> by tag or digest.</span></button></li>
+        </ol>
+      </div>
+      <div class="shot"><img id="tour-shot" src="assets/graph.png" alt="glabby pipeline graph" width="1736" height="1060"></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Screens</p>
+        <h2>Everything a project runs on</h2>
+      </div>
+      <div class="screens">
+        <table>
+          <thead><tr><th>Screen</th><th>Command</th><th>What it is for</th></tr></thead>
+          <tbody>
+            <tr><td>Pipelines</td><td><code>:pl</code></td><td>List, search, start, retry, cancel; graph, timeline and job logs</td></tr>
+            <tr><td>Merge requests</td><td><code>:mr</code></td><td>Pipeline, approvals and merge state; approve, merge, rebase, draft</td></tr>
+            <tr><td>Environments</td><td><code>:env</code></td><td>Latest deployments; approve, reject, roll back, stop</td></tr>
+            <tr><td>Jobs</td><td><code>:j</code></td><td>The last 100 jobs by status; retry, cancel, play, download artifacts</td></tr>
+            <tr><td>Schedules</td><td><code>:sch</code></td><td>Readable cron and a countdown; run now, switch on and off</td></tr>
+            <tr><td>Runners</td><td><code>:rn</code></td><td>Project and group runners and their jobs; pause and resume</td></tr>
+            <tr><td>Packages</td><td><code>:pkg</code></td><td>Versions, files, checksums, install commands, downloads</td></tr>
+            <tr><td>Container images</td><td><code>:cr</code></td><td>Repositories and tags; copy <code>docker pull</code> by tag or digest</td></tr>
+            <tr><td>Themes</td><td><code>:theme</code></td><td>18 colour themes with live preview, one of them colour-blind safe</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">Get started</p>
+        <h2 style="margin-top:10px">Up in a minute</h2>
+        <div class="install">
+          <div class="cmd"><pre><span class="p">$ </span>glabby config set-context work --host gitlab.com --project group/project
+<span class="p">$ </span>printf '%s\n' "$TOKEN" | glabby config set-token work
+<span class="p">$ </span>glabby</pre></div>
+        </div>
+        <p style="margin-top:14px;color:var(--dim)">Use a personal access token with <code>read_api</code> for read-only or <code>api</code> to act. glabby can also use <code>GITLAB_TOKEN</code> or your <code>glab</code> login.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Safe by default</p>
+        <h2 style="margin-top:10px">Your token stays yours</h2>
+        <ul>
+          <li>The token is read from standard input or the system keyring, never from the command line, and never written to logs or errors.</li>
+          <li>Job logs and names are sanitised before they are drawn, so they cannot send escape sequences to your terminal.</li>
+          <li>Telemetry is off until you say yes, and never includes a host, project, branch, log or user name.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="logo-dark" src="assets/glabby-logotype-white.png" alt="glabby">
+        <img class="logo-light" src="assets/glabby-logotype-black.png" alt="glabby">
+        <p>A keyboard-first terminal UI for GitLab.</p>
+        <p class="author">Made by <a href="https://yagizkambak.github.io">Yağız Küçükkambak</a> · <a href="https://www.linkedin.com/in/yagizkambak">LinkedIn</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://gitlab.com/yagizkambak/glabby/-/releases">Releases</a>
+        <a href="https://gitlab.com/yagizkambak/glabby/-/wikis/home">Docs</a>
+        <a href="https://gitlab.com/yagizkambak/glabby/-/issues">Issues</a>
+        <a href="https://gitlab.com/yagizkambak/glabby/-/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/yagizkambak/glabby">GitHub mirror</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 Yağız Küçükkambak · Apache License 2.0. glabby is an independent project and is not affiliated with, endorsed by or sponsored by GitLab Inc. GitLab is a trademark of GitLab Inc.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var cmds = {
+    go: '<span class="p">$ </span>go install gitlab.com/yagizkambak/glabby/cmd/glabby@latest',
+    bin: '<span class="c"># download the archive for your system from the releases page</span>\n<span class="p">$ </span>sha256sum --ignore-missing -c checksums.txt\n<span class="p">$ </span>tar xzf glabby_*_linux_amd64.tar.gz glabby\n<span class="p">$ </span>sudo install glabby /usr/local/bin/',
+    docker: '<span class="p">$ </span>docker build -t glabby .\n<span class="p">$ </span>docker run -it --rm -e GITLAB_TOKEN \\\n    -v ~/.config/glabby:/home/app/.config/glabby:ro glabby'
+  };
+  var pre = document.getElementById('cmd-text');
+  var tabs = document.querySelectorAll('#install-box [role="tab"]');
+  function show(k) {
+    pre.innerHTML = cmds[k];
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.cmd === k)); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.cmd); }); });
+  show('go');
+
+  var copyBtn = document.getElementById('copy-btn');
+  copyBtn.addEventListener('click', function () {
+    var text = pre.innerText.split('\n').filter(function (l) { return l.indexOf('#') !== 0; }).map(function (l) { return l.replace(/^\$ /, ''); }).join('\n');
+    function done(msg) { copyBtn.textContent = msg; setTimeout(function () { copyBtn.textContent = 'copy'; }, 1400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { selectPre(); done('select'); });
+    } else { selectPre(); done('select'); }
+  });
+  function selectPre() { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+  var alts = {
+    pipelines: 'glabby pipelines list with status, ref, title, stages and duration',
+    graph: 'glabby pipeline graph with a failed job, its timeline and details',
+    log: 'glabby job log with sections, a failing test and the exit code',
+    registry: 'glabby container registry with repositories and tag counts'
+  };
+  var shot = document.getElementById('tour-shot');
+  var steps = document.querySelectorAll('.steps [role="tab"]');
+  steps.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.shot;
+      shot.src = 'assets/' + k + '.png';
+      shot.alt = alts[k];
+      steps.forEach(function (o) { o.setAttribute('aria-selected', String(o === b)); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
