@@ -1,0 +1,1 @@
+{"id":7,"name":"lint","stage":"test","status":"running","duration":1.5,"runner":{"description":"docker-1"},"pipeline":{"iid":3}}

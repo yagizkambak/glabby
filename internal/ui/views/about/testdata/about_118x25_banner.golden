@@ -1,0 +1,25 @@
+            █▄            █▄        █▄
+   ▄▄▄▄  ▄▄ ██   ▄▄▄▄▄    ██ ▄▄▄▄   ██ ▄▄▄▄   ▄      ▄▄
+ ▄█▀  ▀▀ ██ ██ ▄█▀▀▀▀██▄  ███▀▀▀▀█▄ ███▀▀▀▀█▄ ▀█▄   ▄█▀
+ ██      ██ ██ ██     ██  ██     ██ ██     ██  ▀█▄ ▄█▀
+ ▀█▄   ▄███ ██ ▀█▄▄▄▄███  ███▄▄▄▄█▀ ███▄▄▄▄█▀   ▀█▄█▀      a keyboard-first terminal UI for GitLab
+   ▀▀▀▀▀ ██ ▀▀   ▀▀▀▀ ▀▀▀ ▀▀ ▀▀▀▀   ▀▀ ▀▀▀▀      ██▀
+  ▀█▄▄▄▄█▀                                    ▄▄█▀
+┌─ application ──────────────────────────────────────────┐ ┌─ session ───────────────────────────────────────────────┐
+│ version     0.5.0-preview  commit abc1234              │ │ context     work                                        │
+│ built with  go1.27.4  linux/amd64                      │ │ server      gitlab.com  19.7.0-pre Enterprise           │
+│ license     Apache-2.0                                 │ │ user        @someone                                    │
+│ copyright   2026 Yağız Küçükkambak                     │ │ token       keyring   api  read and write               │
+└────────────────────────────────────────────────────────┘ └─────────────────────────────────────────────────────────┘
+┌─ files ────────────────────────────────────────────────┐ ┌─ links ─────────────────────────────────────────────────┐
+│ config      /etc/gl/config.yaml                        │ │ ▌ source     https://gitlab.com/yagizkambak/glabby      │
+│ downloads   -                                          │ │   issues     https://gitlab.com/…/glabby/-/issues       │
+│ debug log   off                                        │ │   changelog  https://gitlab.com/…/glabby/-/releases     │
+│                                                        │ │                                                         │
+└────────────────────────────────────────────────────────┘ └─────────────────────────────────────────────────────────┘
+┌─ diagnostics ──────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ glabby 0.5.0-preview (abc1234) go1.27.4 linux/amd64                                                                │
+│ gitlab 19.7.0-pre enterprise · token api · keyring                                                                 │
+│ terminal 118x30 xterm-256color truecolor · theme charcoal-orange                                                   │
+│ y copy diagnostics                                                                                                 │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

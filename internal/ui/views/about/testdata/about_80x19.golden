@@ -1,0 +1,19 @@
+  glabby   a keyboard-first terminal UI for GitLab
+┌─ application ────────────────────────────────────────────────────────────────┐
+│ version     0.5.0-preview  commit abc1234                                    │
+│ built with  go1.27.4  linux/amd64                                            │
+│ license     Apache-2.0                                                       │
+│ copyright   2026 Yağız Küçükkambak                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+┌─ session ────────────────────────────────────────────────────────────────────┐
+│ context     work                                                             │
+│ server      gitlab.com  19.7.0-pre Enterprise                                │
+│ user        @someone                                                         │
+│ token       keyring   api  read and write                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+┌─ links ──────────────────────────────────────────────────────────────────────┐
+│ ▌ source     https://gitlab.com/yagizkambak/glabby                           │
+│   issues     https://gitlab.com/yagizkambak/glabby/-/issues                  │
+│   changelog  https://gitlab.com/yagizkambak/glabby/-/releases                │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘

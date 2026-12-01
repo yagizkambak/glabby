@@ -1,0 +1,16 @@
+{"data":{"project":{"pipeline":{
+"id":"gid://gitlab/Ci::Pipeline/1428","iid":"212","status":"RUNNING","ref":"main","sha":"a1f3c9e3d4b5a6978877665544332211aabbccdd","source":"push","duration":252,"createdAt":"2026-11-27T09:15:00Z","path":"/acme/shop/shop-api/-/pipelines/1428","commit":{"title":"feat: add rate limiter"},"user":{"username":"mert"},
+"upstream":{"id":"gid://gitlab/Ci::Pipeline/900","iid":"40","status":"SUCCESS","project":{"fullPath":"acme/shop/shop-parent"}},
+"downstream":{"nodes":[
+{"id":"gid://gitlab/Ci::Pipeline/2001","iid":"7","status":"RUNNING","project":{"fullPath":"acme/shop/shop-child"},"sourceJob":{"name":"trigger-child"}},
+{"id":"gid://gitlab/Ci::Pipeline/2002","iid":"8","status":"PENDING","project":null,"sourceJob":{"name":"trigger-secret"}}
+]},
+"stages":{"nodes":[
+{"name":"build","status":"success","groups":{"nodes":[{"jobs":{"nodes":[
+ {"id":"gid://gitlab/Ci::Build/101","name":"compile","status":"SUCCESS","duration":30,"allowFailure":false,"kind":"BUILD","retryable":true,"cancelable":false,"playable":false,"startedAt":"2026-11-27T09:15:02Z","queuedDuration":1.825,"coverage":87.4,"runner":{"description":"docker-runner-1"},"failureMessage":null,"artifacts":{"nodes":[{"name":"bin.zip"},{"name":"junit.xml"}]},"needs":{"nodes":[]},"detailedStatus":null,"downstreamPipeline":null}]}}]}},
+{"name":"test","status":"running","groups":{"nodes":[{"jobs":{"nodes":[
+ {"id":"gid://gitlab/Ci::Build/102","name":"unit","status":"RUNNING","duration":null,"allowFailure":true,"kind":"BUILD","retryable":false,"cancelable":true,"playable":false,"startedAt":"2026-11-27T09:15:35Z","queuedDuration":0.5,"coverage":0,"runner":null,"failureMessage":"There has been a runner system failure, please try again <a href=\"/help/ci/runners/index.md\">How do I fix it?</a>","artifacts":{"nodes":[]},"needs":{"nodes":[{"name":"compile"},{"name":"lint"}]},"detailedStatus":null,"downstreamPipeline":null}]}}]}},
+{"name":"deploy","status":"manual","groups":{"nodes":[{"jobs":{"nodes":[
+ {"id":"gid://gitlab/Ci::Bridge/103","name":"trigger-child","status":"RUNNING","duration":12,"allowFailure":false,"kind":"BRIDGE","retryable":false,"cancelable":true,"playable":false,"startedAt":null,"queuedDuration":null,"coverage":null,"runner":null,"failureMessage":null,"artifacts":{"nodes":[]},"needs":{"nodes":[]},"detailedStatus":null,"downstreamPipeline":{"id":"gid://gitlab/Ci::Pipeline/2001","iid":"7","status":"RUNNING","project":{"fullPath":"acme/shop/shop-child"}}},
+ {"id":"gid://gitlab/Ci::Build/104","name":"prod","status":"MANUAL","duration":null,"allowFailure":false,"kind":"BUILD","retryable":false,"cancelable":false,"playable":true,"startedAt":null,"queuedDuration":null,"coverage":null,"runner":null,"failureMessage":null,"artifacts":{"nodes":[]},"needs":{"nodes":[]},"detailedStatus":{"action":{"confirmationMessage":"Deploy to prod?"}},"downstreamPipeline":null}]}}]}}
+]}}}}}

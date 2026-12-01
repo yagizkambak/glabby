@@ -1,0 +1,81 @@
+{
+ "data": {
+  "project": {
+   "containerRegistryEnabled": true,
+   "containerRepositoriesCount": 5,
+   "containerRepositories": {
+    "pageInfo": {
+     "hasNextPage": false,
+     "endCursor": "ZXhhbXBsZS1jdXJzb3I"
+    },
+    "nodes": [
+     {
+      "id": "gid://gitlab/ContainerRepository/9000001",
+      "name": "release-3",
+      "path": "acme/tools/app/release-3",
+      "location": "registry.example.com/acme/tools/app/release-3",
+      "tagsCount": 1,
+      "expirationPolicyCleanupStatus": "UNSCHEDULED",
+      "createdAt": "2026-11-29T08:21:56Z",
+      "updatedAt": "2026-11-29T08:21:56Z",
+      "project": {
+       "fullPath": "acme/tools/app"
+      }
+     },
+     {
+      "id": "gid://gitlab/ContainerRepository/9000008",
+      "name": "release-2",
+      "path": "acme/tools/app/release-2",
+      "location": "registry.example.com/acme/tools/app/release-2",
+      "tagsCount": 1,
+      "expirationPolicyCleanupStatus": "UNSCHEDULED",
+      "createdAt": "2026-11-28T21:04:28Z",
+      "updatedAt": "2026-11-28T21:04:28Z",
+      "project": {
+       "fullPath": "acme/tools/app"
+      }
+     },
+     {
+      "id": "gid://gitlab/ContainerRepository/9000015",
+      "name": "builder",
+      "path": "acme/tools/app/builder",
+      "location": "registry.example.com/acme/tools/app/builder",
+      "tagsCount": 1,
+      "expirationPolicyCleanupStatus": "UNSCHEDULED",
+      "createdAt": "2026-11-28T20:16:14Z",
+      "updatedAt": "2026-11-28T20:16:14Z",
+      "project": {
+       "fullPath": "acme/tools/app"
+      }
+     },
+     {
+      "id": "gid://gitlab/ContainerRepository/9000022",
+      "name": "release-1",
+      "path": "acme/tools/app/release-1",
+      "location": "registry.example.com/acme/tools/app/release-1",
+      "tagsCount": 1,
+      "expirationPolicyCleanupStatus": "UNSCHEDULED",
+      "createdAt": "2026-11-28T15:55:18Z",
+      "updatedAt": "2026-11-28T15:55:18Z",
+      "project": {
+       "fullPath": "acme/tools/app"
+      }
+     },
+     {
+      "id": "gid://gitlab/ContainerRepository/9000029",
+      "name": "main",
+      "path": "acme/tools/app/main",
+      "location": "registry.example.com/acme/tools/app/main",
+      "tagsCount": 81,
+      "expirationPolicyCleanupStatus": "UNSCHEDULED",
+      "createdAt": "2026-11-27T00:35:10Z",
+      "updatedAt": "2026-11-27T00:35:10Z",
+      "project": {
+       "fullPath": "acme/tools/app"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

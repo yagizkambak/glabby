@@ -1,0 +1,159 @@
+version: "2"
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - revive
+    - misspell
+    - errorlint
+    - forcetypeassert
+    - bodyclose
+    - noctx
+    - unparam
+    - nilerr
+    - usestdlibvars
+    - copyloopvar
+    - intrange
+    - gocognit
+    - dupl
+    - depguard
+    - gosec
+    - nolintlint
+  settings:
+    gocognit:
+      # golangci reports functions strictly above this, so the gate trips at 16,
+      # exactly where Sonar's go:S3776 does. Test files are included.
+      min-complexity: 15
+    dupl:
+      threshold: 100
+    revive:
+      # naming a rule below replaces the default set; keep the defaults
+      enable-default-rules: true
+      rules:
+        - name: file-length-limit
+          arguments:
+            - max: 400
+              skipComments: true
+              skipBlankLines: true
+    depguard:
+      rules:
+        ui-no-network:
+          list-mode: lax
+          files:
+            - "!$test"
+            - "**/internal/ui/**"
+            # the four files below import them today; the list only shrinks
+            - "!**/internal/ui/shell.go"
+            - "!**/internal/ui/errtext.go"
+            - "!**/internal/ui/view.go"
+            - "!**/internal/ui/views/ratelimit/view.go"
+          deny:
+            - pkg: net/http
+              desc: views and widgets never do network I/O; use internal/gitlab through a tea.Cmd
+            - pkg: gitlab.com/yagizkambak/glabby/internal/ratelimit
+              desc: rate limiting belongs to internal/gitlab and the poller
+        lower-layers-no-ui:
+          list-mode: lax
+          files:
+            - "!$test"
+            - "**/internal/download/**"
+            - "**/internal/install/**"
+            - "**/internal/textsafe/**"
+            - "**/internal/model/**"
+            - "**/internal/gitlab/**"
+          deny:
+            - pkg: gitlab.com/yagizkambak/glabby/internal/ui
+              desc: lower layers must not import the UI
+        components-no-views:
+          list-mode: lax
+          files:
+            - "!$test"
+            - "**/internal/ui/components/**"
+          deny:
+            - pkg: gitlab.com/yagizkambak/glabby/internal/ui/views
+              desc: components are below views
+    gosec:
+      excludes:
+        - G304 # file paths come from the user (config, logs, fixtures) by design
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - dupl
+      - path: _test\.go
+        text: file-length-limit
+        linters:
+          - revive
+      # shrink only: remove an entry when its file drops under 400 lines; never add one
+      - path: ^internal/gitlab/actions\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/trace/doc\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/components/form/form\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/shell\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/environments/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/jobs/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/mergerequests/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/newpipeline/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/pipeline/layout\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/pipelines/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/projects/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/ratelimit/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/runners/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: ^internal/ui/views/schedules/view\.go$
+        text: file-length-limit
+        linters:
+          - revive
+      - path: _test\.go
+        linters:
+          - forcetypeassert
+# Not enabled, and why:
+#   wrapcheck  - error wrapping is handled by the shared client error helpers.
+#   goconst    - mostly key strings and labels; extracting them hurts readability.
+#   funlen     - the Update switches are long but flat; gocognit covers real complexity.
+#   exhaustive - enum switches deliberately fall through to a default.
+formatters:
+  enable:
+    - gofumpt

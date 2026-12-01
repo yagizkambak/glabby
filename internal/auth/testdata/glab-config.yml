@@ -1,0 +1,7 @@
+hosts:
+  gitlab.com:
+    token: glpat-fixture
+    api_protocol: https
+  empty.example:
+    token: ""
+    api_protocol: https

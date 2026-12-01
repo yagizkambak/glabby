@@ -1,0 +1,195 @@
+{
+ "data": {
+  "containerRepository": {
+   "id": "gid://gitlab/ContainerRepository/9000015",
+   "tags": {
+    "pageInfo": {
+     "hasNextPage": false,
+     "endCursor": null
+    },
+    "nodes": [
+     {
+      "name": "build-20",
+      "digest": "sha256:b97f5884e4afee8c2d90b5280b0687ba7d411e42241b83c115715baf178391bb",
+      "shortRevision": "431905b4c",
+      "totalSize": "10000000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-20T10:00:00+00:00",
+      "publishedAt": "2026-01-20T10:00:00+00:00"
+     },
+     {
+      "name": "build-19",
+      "digest": "sha256:70b144237c25278949e2a158f72a734db10aa69aa9e54352ed8b96cbadfd830b",
+      "shortRevision": "b7b227cbc",
+      "totalSize": "10250000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-19T10:00:00+00:00",
+      "publishedAt": "2026-01-19T10:00:00+00:00"
+     },
+     {
+      "name": "build-18",
+      "digest": "sha256:8fc22839e22002b705ae1919174cfddb76b73caf17772908e87fdafb01b8cd2c",
+      "shortRevision": "53a38cb45",
+      "totalSize": "10500000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-18T10:00:00+00:00",
+      "publishedAt": "2026-01-18T10:00:00+00:00"
+     },
+     {
+      "name": "build-17",
+      "digest": "sha256:98754bf95e87c1ef07a9d10de126a4d7ee58842f44b1c72ba06eb8402c6923a1",
+      "shortRevision": "9bc2ac209",
+      "totalSize": "10750000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-17T10:00:00+00:00",
+      "publishedAt": "2026-01-17T10:00:00+00:00"
+     },
+     {
+      "name": "build-16",
+      "digest": "sha256:bd84d34e5388159a45c05e542f86fe9d5fe98b6f4e5b660d3dac6f7a2a8fe647",
+      "shortRevision": "6aa537ca3",
+      "totalSize": "11000000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-16T10:00:00+00:00",
+      "publishedAt": "2026-01-16T10:00:00+00:00"
+     },
+     {
+      "name": "build-15",
+      "digest": "sha256:db9dafd24a6780800575778cdcd45986b54c423bcc3c1222b2edaae83d0c273a",
+      "shortRevision": "2b5a0a5a2",
+      "totalSize": "11250000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-15T10:00:00+00:00",
+      "publishedAt": "2026-01-15T10:00:00+00:00"
+     },
+     {
+      "name": "build-14",
+      "digest": "sha256:5c3b9cac8c40c5476bb3a1320adf11989aa48b92f260a72b2a601c0c43a1dbcc",
+      "shortRevision": "31b18ad08",
+      "totalSize": "11500000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-14T10:00:00+00:00",
+      "publishedAt": "2026-01-14T10:00:00+00:00"
+     },
+     {
+      "name": "build-13",
+      "digest": "sha256:3fe654b870fee55ebf9fbe2544bfe4a8b372b9538da47274453fe4a7e204520c",
+      "shortRevision": "e92422090",
+      "totalSize": "11750000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-13T10:00:00+00:00",
+      "publishedAt": "2026-01-13T10:00:00+00:00"
+     },
+     {
+      "name": "build-12",
+      "digest": "sha256:808e1705b03ea5a54edb833240da2f4ce454d701ba6c7900955b30fe27bc8375",
+      "shortRevision": "a132dca41",
+      "totalSize": "12000000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-12T10:00:00+00:00",
+      "publishedAt": "2026-01-12T10:00:00+00:00"
+     },
+     {
+      "name": "build-11",
+      "digest": "sha256:f297da1278a2afc7acd6e17d46d5e5d4b5e5b34005127ef5d2dd4a0cd958e7a5",
+      "shortRevision": "da740ef77",
+      "totalSize": "12250000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-11T10:00:00+00:00",
+      "publishedAt": "2026-01-11T10:00:00+00:00"
+     },
+     {
+      "name": "build-10",
+      "digest": "sha256:20c970cb8004ae53b4d8b2f3c1dbf56bba1c10f2780221deb0878a3fb1dab04e",
+      "shortRevision": "f41757a24",
+      "totalSize": "12500000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-10T10:00:00+00:00",
+      "publishedAt": "2026-01-10T10:00:00+00:00"
+     },
+     {
+      "name": "build-09",
+      "digest": "sha256:e3adace3c48f8ace244885368b44c6011a950de1ff044212ca4eaa661281dd54",
+      "shortRevision": "f995c8320",
+      "totalSize": "12750000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-09T10:00:00+00:00",
+      "publishedAt": "2026-01-09T10:00:00+00:00"
+     },
+     {
+      "name": "build-08",
+      "digest": "sha256:3fe41ec5a2a7c339d8a212bf45bf0bf617eae3bff74d57f59dccd3c3c16cccf8",
+      "shortRevision": "b36820690",
+      "totalSize": "13000000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-08T10:00:00+00:00",
+      "publishedAt": "2026-01-08T10:00:00+00:00"
+     },
+     {
+      "name": "build-07",
+      "digest": "sha256:e953d95bf10350c7d8ae68e79571da07cf57b313756969a633d892352b9447a1",
+      "shortRevision": "738190c62",
+      "totalSize": "13250000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-07T10:00:00+00:00",
+      "publishedAt": "2026-01-07T10:00:00+00:00"
+     },
+     {
+      "name": "build-06",
+      "digest": "sha256:af1f7c0021ed1a8313252f3e3680eb56c4fab19d2db7b3f74397c689a981e562",
+      "shortRevision": "8bd0abf2e",
+      "totalSize": "13500000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-06T10:00:00+00:00",
+      "publishedAt": "2026-01-06T10:00:00+00:00"
+     },
+     {
+      "name": "build-05",
+      "digest": "sha256:2427be656a609b01028c72d0f9971f4da56e9b771b11f0cc95ebed178af2dda6",
+      "shortRevision": "709b72c3c",
+      "totalSize": "13750000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-05T10:00:00+00:00",
+      "publishedAt": "2026-01-05T10:00:00+00:00"
+     },
+     {
+      "name": "build-04",
+      "digest": "sha256:5df35d5b72a8c1fe68d38984880f918973313f84aec7cc25f08c1662f8a57bf7",
+      "shortRevision": "c0799deee",
+      "totalSize": "14000000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-04T10:00:00+00:00",
+      "publishedAt": "2026-01-04T10:00:00+00:00"
+     },
+     {
+      "name": "build-03",
+      "digest": "sha256:f25a84c1bf746f91ee5e9421efa43e4f1a465ab8d8ac86c535855b8e7a32354a",
+      "shortRevision": "145e66397",
+      "totalSize": "14250000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-03T10:00:00+00:00",
+      "publishedAt": "2026-01-03T10:00:00+00:00"
+     },
+     {
+      "name": "build-02",
+      "digest": "sha256:fc11ecdb56b6a5561193c5346bea83bc12d784b2bf582d162bf2e0a2b0527310",
+      "shortRevision": "a13dd3610",
+      "totalSize": "14500000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-02T10:00:00+00:00",
+      "publishedAt": "2026-01-02T10:00:00+00:00"
+     },
+     {
+      "name": "build-01",
+      "digest": "sha256:34f9be780dac904abb3eb6a1368104158492a09fa0b72c7f69f9e8083fccdbc7",
+      "shortRevision": "f8131fcf3",
+      "totalSize": "14750000",
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "createdAt": "2026-01-01T10:00:00+00:00",
+      "publishedAt": "2026-01-01T10:00:00+00:00"
+     }
+    ]
+   }
+  }
+ }
+}

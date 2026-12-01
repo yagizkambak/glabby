@@ -1,0 +1,66 @@
+{
+  "data": {
+    "project": {
+      "jobs": {
+        "nodes": [
+          {
+            "id": "gid://gitlab/Ci::Build/13506398555",
+            "name": "lint",
+            "status": "FAILED",
+            "duration": 32,
+            "startedAt": "2026-11-27T20:44:06Z",
+            "queuedDuration": 56.736466,
+            "allowFailure": false,
+            "retryable": false,
+            "cancelable": false,
+            "playable": false,
+            "failureMessage": "There has been a runner system failure, please try again",
+            "refName": "refs/merge-requests/38/head",
+            "createdAt": "2026-11-27T20:43:09Z",
+            "detailedStatus": { "action": { "confirmationMessage": null } },
+            "stage": { "name": "test" },
+            "runner": { "description": "Acme | Docker Runner" },
+            "pipeline": { "iid": "97" }
+          },
+          {
+            "id": "gid://gitlab/Ci::Build/15164075605",
+            "name": "sonarqube",
+            "status": "FAILED",
+            "duration": 85,
+            "startedAt": "2026-11-27T20:54:57Z",
+            "queuedDuration": 0.530131,
+            "allowFailure": true,
+            "retryable": true,
+            "cancelable": false,
+            "playable": false,
+            "failureMessage": null,
+            "refName": "refs/merge-requests/39/head",
+            "createdAt": "2026-11-27T20:42:56Z",
+            "stage": { "name": "analyze" },
+            "runner": { "description": "Acme | Docker Runner" },
+            "pipeline": { "iid": "96" }
+          },
+          {
+            "id": "gid://gitlab/Ci::Build/9000000090",
+            "name": "deploy-prod",
+            "status": "MANUAL",
+            "duration": null,
+            "startedAt": null,
+            "queuedDuration": null,
+            "allowFailure": false,
+            "retryable": false,
+            "cancelable": false,
+            "playable": true,
+            "failureMessage": null,
+            "refName": "main",
+            "createdAt": "2026-11-27T20:42:57Z",
+            "detailedStatus": { "action": { "confirmationMessage": "Deploy to prod?" } },
+            "stage": { "name": "deploy" },
+            "runner": null,
+            "pipeline": { "iid": "96" }
+          }
+        ]
+      }
+    }
+  }
+}

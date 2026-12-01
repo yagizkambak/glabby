@@ -1,0 +1,135 @@
+{
+  "data": {
+    "project": {
+      "projectRunners": {
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        },
+        "nodes": [
+          {
+            "id": "gid://gitlab/Ci::Runner/1001",
+            "description": "proj-runner",
+            "tagList": [],
+            "contactedAt": null,
+            "paused": true,
+            "status": "NEVER_CONTACTED",
+            "jobExecutionStatus": "IDLE",
+            "runnerType": "PROJECT_TYPE",
+            "managers": {
+              "nodes": []
+            }
+          }
+        ]
+      },
+      "groupRunners": {
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJjcmVhdGVkX2F0IjoiMjAyNS0xMS0yNCAyMjozODoxMS4xNDUwMzQwMDAgKzAwMDAiLCJpZCI6IjUwNjg3Njk1In0"
+        },
+        "nodes": [
+          {
+            "id": "gid://gitlab/Ci::Runner/50168641",
+            "description": "Acme | Docker Runner",
+            "tagList": [
+              "acme-k8s"
+            ],
+            "contactedAt": "2026-11-28T13:35:10Z",
+            "paused": false,
+            "status": "ONLINE",
+            "jobExecutionStatus": "ACTIVE",
+            "runnerType": "GROUP_TYPE",
+            "managers": {
+              "nodes": [
+                {
+                  "version": "19.0.0",
+                  "platformName": "linux",
+                  "architectureName": "arm64",
+                  "executorName": "shell",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.6.1",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "docker",
+                  "status": "ONLINE"
+                },
+                {
+                  "version": "19.5.2",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "ONLINE"
+                },
+                {
+                  "version": "19.5.2",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "OFFLINE"
+                },
+                {
+                  "version": "19.5.2",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.5.2",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.5.2",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.5.2",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.2.0",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.2.0",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.1.0",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                },
+                {
+                  "version": "19.1.0",
+                  "platformName": "linux",
+                  "architectureName": "amd64",
+                  "executorName": "kubernetes",
+                  "status": "STALE"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

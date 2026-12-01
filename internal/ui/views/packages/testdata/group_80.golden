@@ -1,0 +1,19 @@
+ scope group shop    type all    name all                                       
+  TYPE       NAME                        VERSION        PROJECT       PUBLISHED 
+  npm        @shop/ui                    1.8.0          shop-api      6m        
+▌ npm        @shop/checkout              5.2.0          shop-web      18m       
+  nuget      Shop.Contracts              4.2.0          shop-api      41m       
+  maven      com/shop/billing            1.4.2          shop-api      3h        
+  pypi       shop-client                 2.3.1          shop-api      9h        
+  generic    shop-cli                    3.0.1          shop-api      1d        
+  helm       shop-api                    0.9.0          shop-api      2d        
+  npm        @shop/tokens                0.3.0          shop-api      3d        
+ 9 of 1038 packages
+┌─ @shop/checkout 5.2.0 ───────────────────────────────────────────────────────┐
+│ type        npm                                                              │
+│ published   18m ago by selin from #9120 main                                 │
+│ status      ✓ available                                                      │
+│ project     shop/shop-web                                                    │
+│ install     $ npm install @shop/checkout@5.2.0 --@shop:registry=https://git… │
+│ enter versions and files   y copy install                                    │
+└──────────────────────────────────────────────────────────────────────────────┘

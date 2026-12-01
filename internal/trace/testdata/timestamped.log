@@ -1,0 +1,72 @@
+2026-11-27T19:04:26.094865Z 00O [0KRunning with gitlab-runner 19.7.0~pre.79.ge7a8f01d (e7a8f01d)[0;m
+2026-11-27T19:04:26.094882Z 00O [0K  on k8s.saas-linux-small-amd64.runners-manager.gitlab.com/default xk7mQp2Lw, system ID: r_Kd3Pq8ZnVb2Lm[0;m
+2026-11-27T19:04:26.094884Z 00O [0K  UUID: 0192a7d4-3b1e-7c58-9f02-6d4e8a1b5c37[0;m
+2026-11-27T19:04:26.094892Z 00O [0K  feature flags: FF_USE_GIT_PROACTIVE_AUTH:true, FF_HASH_CACHE_KEYS:true, FF_USE_JOB_ROUTER:true, FF_MACHINE_OPTIONS_EXPAND_ENV:true, FF_DOCKER_MACHINE_JSON_OUTPUT:true[0;m
+2026-11-27T19:04:26.094924Z 00O section_start:1795806266:prepare_executor[0K
+2026-11-27T19:04:26.094928Z 00O+[0K[36;1mPreparing the "docker+machine" executor[0;m[0;m
+2026-11-27T19:04:26.266669Z 00O [0KUsing Docker executor with image [MASKED]/library/golang:1.27-alpine ...[0;m
+2026-11-27T19:04:26.266713Z 00O [0KUsing helper image:  us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d  (overridden, default would be  registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.7.0 )[0;m
+2026-11-27T19:04:26.266722Z 00O [0KUsing effective pull policy of [always] for container us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d[0;m
+2026-11-27T19:04:26.269987Z 00O [0KPulling docker image us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d ...[0;m
+2026-11-27T19:04:28.364674Z 00O [0KUsing docker image sha256:cfa093fa6aac96893594faa9a995e57e9fe028d1074e6df22175940327300d6e for us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d with digest us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper@sha256:c2faabe05bfd2e62d152b9ff5a84efc1af4ff243fa03a55313214109a5a08c11 ...[0;m
+2026-11-27T19:04:33.698629Z 00O [0KUsing helper image:  us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d  (overridden, default would be  registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.7.0 )[0;m
+2026-11-27T19:04:33.698644Z 00O [0KUsing effective pull policy of [always] for container us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d[0;m
+2026-11-27T19:04:33.699516Z 00O [0KUsing docker image sha256:cfa093fa6aac96893594faa9a995e57e9fe028d1074e6df22175940327300d6e for us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d with digest us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper@sha256:c2faabe05bfd2e62d152b9ff5a84efc1af4ff243fa03a55313214109a5a08c11 ...[0;m
+2026-11-27T19:04:33.699524Z 00O [0KUsing effective pull policy of [always] for container [MASKED]/library/golang:1.27-alpine[0;m
+2026-11-27T19:04:33.700276Z 00O [0KPulling docker image [MASKED]/library/golang:1.27-alpine ...[0;m
+2026-11-27T19:04:41.407101Z 00O [0KUsing docker image sha256:3f9f7b68d2300deb4acba48650f28dec9098ead84cd167a56c0e2bf361f24592 for [MASKED]/library/golang:1.27-alpine with digest golang@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 ...[0;m
+2026-11-27T19:04:41.407214Z 00O section_end:1795806281:prepare_executor[0K
+2026-11-27T19:04:41.407361Z 00O+section_start:1795806281:prepare_script[0K
+2026-11-27T19:04:41.407367Z 00O+[0K[36;1mPreparing environment[0;m[0;m
+2026-11-27T19:04:41.407403Z 00O [0KUsing helper image:  us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d  (overridden, default would be  registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.7.0 )[0;m
+2026-11-27T19:04:41.407412Z 00O [0KUsing effective pull policy of [always] for container us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d[0;m
+2026-11-27T19:04:41.408154Z 00O [0KUsing docker image sha256:cfa093fa6aac96893594faa9a995e57e9fe028d1074e6df22175940327300d6e for us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper:e7a8f01d with digest us-east1-docker.pkg.dev/gitlab-com-artifact-registry/containers-public/gitlab-runner-helper@sha256:c2faabe05bfd2e62d152b9ff5a84efc1af4ff243fa03a55313214109a5a08c11 ...[0;m
+2026-11-27T19:04:41.408165Z 00O [0KUsing effective pull policy of [always] for container sha256:cfa093fa6aac96893594faa9a995e57e9fe028d1074e6df22175940327300d6e[0;m
+2026-11-27T19:04:47.561750Z 01O Running on runner-xk7mqp2lw-project-4242424-concurrent-0 via runner-xk7mqp2lw-s-l-s-amd64-1795806234-2f6b1a9e...
+2026-11-27T19:04:47.565943Z 01O Running on CPU: INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.10GHz (avx, avx2, avx512f)
+2026-11-27T19:04:47.731495Z 00O section_end:1795806287:prepare_script[0K
+2026-11-27T19:04:47.731828Z 00O+section_start:1795806287:get_sources[0K
+2026-11-27T19:04:47.731832Z 00O+[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-11-27T19:04:48.034412Z 01O [32;1mGitaly correlation ID: 3c7e91a04b2d48f6a0d15e7b9c8f2a41[0;m
+2026-11-27T19:04:48.039650Z 01O [32;1mFetching changes with git depth set to 10...[0;m
+2026-11-27T19:04:48.043193Z 01O Initialized empty Git repository in /builds/acme/shop/shop-api/.git/
+2026-11-27T19:04:48.045950Z 01O [32;1mCreated fresh repository.[0;m
+2026-11-27T19:04:48.551065Z 01O [32;1mChecking out 9d3e7a21 as detached HEAD (ref is main)...[0;m
+2026-11-27T19:04:48.597367Z 01O 
+2026-11-27T19:04:48.597370Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-11-27T19:04:48.597371Z 01O [32;1m$ git remote set-url origin "${CI_REPOSITORY_URL}" || echo 'Not a git repository; skipping'[0;m
+2026-11-27T19:04:48.874762Z 00O section_end:1795806288:get_sources[0K
+2026-11-27T19:04:48.975221Z 00O+section_start:1795806288:restore_cache[0K
+2026-11-27T19:04:48.975229Z 00O+[0K[36;1mRestoring cache[0;m[0;m
+2026-11-27T19:04:49.241571Z 01O [32;1mChecking cache for shop-api-go-protected...[0;m
+2026-11-27T19:04:49.294914Z 01E Using presigned URL for cache download            [0;m 
+2026-11-27T19:04:49.353399Z 01E Selecting primary cache URL                       [0;m  alternate_modified[0;m=0001-01-01 00:00:00 +0000 UTC alternate_url[0;m=https://storage.googleapis.com/gitlab-com-runners-cache/project/4242424/shop-api-go-protected primary_modified[0;m=2026-11-27 19:03:21 +0000 UTC primary_url[0;m=https://storage.googleapis.com/gitlab-com-runners-cache/project/4242424/24/5e2a9b7c1d4f83066ab2c9e0d17f4538a6b0c2d9e1f74835ac06d2b9e3f1a784
+2026-11-27T19:04:49.391162Z 01E Downloading cache from https://storage.googleapis.com/gitlab-com-runners-cache/project/4242424/24/5e2a9b7c1d4f83066ab2c9e0d17f4538a6b0c2d9e1f74835ac06d2b9e3f1a784[0;m  etag[0;m="fe9c089eca3b66112b60ad755774b834"
+2026-11-27T19:05:03.226119Z 01O [32;1mSuccessfully extracted cache[0;m
+2026-11-27T19:05:09.066844Z 00O section_end:1795806309:restore_cache[0K
+2026-11-27T19:05:09.067248Z 00O+section_start:1795806309:step_script[0K
+2026-11-27T19:05:09.067254Z 00O+[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-11-27T19:05:09.067264Z 00O [0KUsing effective pull policy of [always] for container [MASKED]/library/golang:1.27-alpine[0;m
+2026-11-27T19:05:09.069812Z 00O [0KUsing docker image sha256:3f9f7b68d2300deb4acba48650f28dec9098ead84cd167a56c0e2bf361f24592 for [MASKED]/library/golang:1.27-alpine with digest golang@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 ...[0;m
+2026-11-27T19:05:09.297600Z 01O [32;1m$ go build ./...[0;m
+2026-11-27T19:05:09.947874Z 01O [32;1m$ go build -o bin/ ./cmd/...[0;m
+2026-11-27T19:05:10.711953Z 00O section_end:1795806310:step_script[0K
+2026-11-27T19:05:10.784223Z 00O+section_start:1795806310:archive_cache[0K
+2026-11-27T19:05:10.784232Z 00O+[0K[36;1mSaving cache for successful job[0;m[0;m
+2026-11-27T19:05:11.040428Z 01O [32;1mCreating cache shop-api-go-protected...[0;m
+2026-11-27T19:05:11.406145Z 01E .go/pkg/mod/: found 37578 matching artifact files and directories[0;m 
+2026-11-27T19:05:11.507117Z 01E .go/cache/: found 16118 matching artifact files and directories[0;m 
+2026-11-27T19:05:24.292954Z 01E Using presigned URL for cache upload              [0;m 
+2026-11-27T19:05:24.292957Z 01E Uploading cache.zip to https://storage.googleapis.com/gitlab-com-runners-cache/project/4242424/24/5e2a9b7c1d4f83066ab2c9e0d17f4538a6b0c2d9e1f74835ac06d2b9e3f1a784[0;m 
+2026-11-27T19:05:27.258640Z 01O [32;1mCreated cache[0;m
+2026-11-27T19:05:27.381290Z 00O section_end:1795806327:archive_cache[0K
+2026-11-27T19:05:27.381543Z 00O+section_start:1795806327:upload_artifacts_on_success[0K
+2026-11-27T19:05:27.381548Z 00O+[0K[36;1mUploading artifacts for successful job[0;m[0;m
+2026-11-27T19:05:27.646743Z 01O [32;1mUploading artifacts...[0;m
+2026-11-27T19:05:27.699511Z 01E bin/: found 2 matching artifact files and directories[0;m 
+2026-11-27T19:05:28.787032Z 01E Uploading artifacts as "archive" to coordinator... 201 Created[0;m  correlation_id[0;m=c91f0a5d7e2b43869d4a1f60b3e8c752 id[0;m=18440200001 status[0;m=201 token[0;m=75_REDACTED
+2026-11-27T19:05:28.905439Z 00O section_end:1795806328:upload_artifacts_on_success[0K
+2026-11-27T19:05:28.905711Z 00O+section_start:1795806328:cleanup_file_variables[0K
+2026-11-27T19:05:28.905715Z 00O+[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-11-27T19:05:29.239273Z 00O section_end:1795806329:cleanup_file_variables[0K
+2026-11-27T19:05:29.299494Z 00O [32;1mJob succeeded[0;m

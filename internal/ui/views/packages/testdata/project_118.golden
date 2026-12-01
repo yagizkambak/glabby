@@ -1,0 +1,25 @@
+ scope project    type all    name all                                                       S scope  t type  / search
+  TYPE       NAME                                       VERSION        PIPELINE    REF           BY         PUBLISHED 
+▌ npm        @shop/ui                                   1.8.0          #18402      main          aylin      6m        
+  nuget      Shop.Contracts                             4.2.0          #18399      main          deniz      41m       
+  maven      com/shop/billing                           1.4.2          #18377      release/1.4   mert       3h        
+  pypi       shop-client                                2.3.1          #18360      main          aylin      9h        
+  generic    shop-cli                                   3.0.1          #18351      v3.0.1        deniz      1d        
+  helm       shop-api                                   0.9.0          #18340      main          mert       2d        
+  npm        @shop/tokens                               0.3.0          #18322      main          aylin      3d        
+  conan      shop-crypto                                1.0            -           -             deniz      ✕ error   
+
+
+
+
+
+
+ 8 of 214 packages
+┌─ @shop/ui 1.8.0 ───────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ type        npm                                                                                                    │
+│ published   6m ago by aylin from #18402 main                                                                       │
+│ status      ✓ available                                                                                            │
+│ tags        latest                                                                                                 │
+│ install     $ npm install @shop/ui@1.8.0 --@shop:registry=https://gitlab.com/api/v4/projects/4711/packages/npm/    │
+│ enter versions and files   y copy install                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

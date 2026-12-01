@@ -1,0 +1,22 @@
+[
+  {
+    "name": "production",
+    "required_approval_count": 2,
+    "approval_rules": [
+      {
+        "id": 10,
+        "group_id": 20000001,
+        "access_level": 40,
+        "access_level_description": "Maintainers",
+        "required_approvals": 2
+      },
+      {
+        "id": 11,
+        "group_id": 96749773,
+        "access_level": 0,
+        "access_level_description": "Release Managers",
+        "required_approvals": 0
+      }
+    ]
+  }
+]

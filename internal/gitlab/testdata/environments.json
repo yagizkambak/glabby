@@ -1,0 +1,103 @@
+{
+  "data": {
+    "project": {
+      "environments": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "id": "gid://gitlab/Environment/101",
+            "name": "production",
+            "tier": "PRODUCTION",
+            "state": "AVAILABLE",
+            "created": null,
+            "running": null,
+            "success": {
+              "id": "gid://gitlab/Deployment/8110",
+              "iid": "811",
+              "status": "SUCCESS",
+              "ref": "main",
+              "createdAt": "2026-11-27T18:00:00Z",
+              "commit": {
+                "sha": "54e40fa0659c5f01e60f02453908f607c30243c0"
+              },
+              "triggerer": {
+                "username": "alice"
+              },
+              "job": {
+                "id": "gid://gitlab/Ci::Build/19222215198",
+                "pipeline": {
+                  "id": "gid://gitlab/Ci::Pipeline/3012524630"
+                }
+              }
+            },
+            "failed": null,
+            "canceled": null,
+            "blocked": {
+              "id": "gid://gitlab/Deployment/8120",
+              "iid": "812",
+              "status": "BLOCKED",
+              "ref": "main",
+              "createdAt": "2026-11-28T09:10:00Z",
+              "commit": {
+                "sha": "2099cddd2d2a20e8204e08e3c1510acb1bc55bd6"
+              },
+              "triggerer": {
+                "username": "aylin"
+              },
+              "job": {
+                "id": "gid://gitlab/Ci::Build/14306840045",
+                "pipeline": {
+                  "id": "gid://gitlab/Ci::Pipeline/3473302222"
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://gitlab/Environment/102",
+            "name": "staging",
+            "tier": "STAGING",
+            "state": "AVAILABLE",
+            "created": null,
+            "running": null,
+            "success": {
+              "id": "gid://gitlab/Deployment/7001",
+              "iid": "700",
+              "status": "SUCCESS",
+              "ref": "main",
+              "createdAt": "2026-11-28T08:00:00Z",
+              "commit": {
+                "sha": "0865f5ca0ecd23ab4049868abae8131ba507bb8d"
+              },
+              "triggerer": {
+                "username": "bob"
+              },
+              "job": {
+                "id": "gid://gitlab/Ci::Build/18449900001",
+                "pipeline": {
+                  "id": "gid://gitlab/Ci::Pipeline/3126300001"
+                }
+              }
+            },
+            "failed": null,
+            "canceled": null,
+            "blocked": null
+          },
+          {
+            "id": "gid://gitlab/Environment/103",
+            "name": "review/feat-1",
+            "tier": "DEVELOPMENT",
+            "state": "STOPPED",
+            "created": null,
+            "running": null,
+            "success": null,
+            "failed": null,
+            "canceled": null,
+            "blocked": null
+          }
+        ]
+      }
+    }
+  }
+}

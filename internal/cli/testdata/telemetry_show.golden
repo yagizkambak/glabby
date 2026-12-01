@@ -1,0 +1,21 @@
+telemetry  on   (chosen 2026-11-28 · DO_NOT_TRACK not set · --no-telemetry not set)
+endpoint   <not configured; nothing is sent>
+next send  never (no endpoint is configured)
+
+payload that would be sent:
+so far:
+{
+  "schema": 1,
+  "install_id": "3f1c9a2e-7b4d-4e21-9c0a-5d8e1f6a2b70",
+  "day": "2026-11-28",
+  "version": "0.9.0",
+  "os": "OS",
+  "arch": "ARCH",
+  "screens": {
+    "pipelines": 2
+  },
+  "actions": {
+    "retry_job": 1
+  },
+  "theme": "tech-innovation"
+}

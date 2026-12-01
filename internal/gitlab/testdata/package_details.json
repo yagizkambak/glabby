@@ -1,0 +1,76 @@
+{
+ "data": {
+  "package": {
+   "id": "gid://gitlab/Packages::Generic::Package/7000003",
+   "name": "app-cli",
+   "version": "1.2.0",
+   "packageType": "GENERIC",
+   "status": "DEFAULT",
+   "statusMessage": null,
+   "createdAt": "2026-03-10T09:30:00Z",
+   "project": {
+    "id": "gid://gitlab/Project/4100200",
+    "fullPath": "acme/tools/app"
+   },
+   "tags": {
+    "nodes": []
+   },
+   "pipelines": {
+    "nodes": [
+     {
+      "iid": "120",
+      "ref": "v1.2.0",
+      "user": {
+       "username": "dev-ann"
+      }
+     }
+    ]
+   },
+   "versions": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://gitlab/Packages::Generic::Package/7000001",
+      "version": "1.0.0",
+      "createdAt": "2026-01-15T08:00:00Z"
+     },
+     {
+      "id": "gid://gitlab/Packages::Generic::Package/7000002",
+      "version": "1.1.0",
+      "createdAt": "2026-02-20T14:05:10Z"
+     }
+    ]
+   },
+   "packageFiles": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://gitlab/Packages::PackageFile/8000003",
+      "fileName": "checksums.txt",
+      "size": "714",
+      "fileSha256": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+      "fileMetadata": null
+     },
+     {
+      "id": "gid://gitlab/Packages::PackageFile/8000002",
+      "fileName": "app-cli_1.2.0_linux_amd64.tar.gz",
+      "size": "4935480",
+      "fileSha256": "1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+      "fileMetadata": null
+     },
+     {
+      "id": "gid://gitlab/Packages::PackageFile/8000001",
+      "fileName": "app-cli_1.2.0_windows_amd64.zip",
+      "size": "4879536",
+      "fileSha256": "2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c",
+      "fileMetadata": null
+     }
+    ]
+   }
+  }
+ }
+}

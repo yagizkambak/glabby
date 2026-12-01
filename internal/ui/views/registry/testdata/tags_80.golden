@@ -1,0 +1,19 @@
+ sort newest    name all                                                        
+  TAG                        DIGEST            KIND               SIZE PUBLISHED
+▌ latest                     a1db7d252af1      multi-arch     14.0 MiB 6m       
+  2.14.0                     a1db7d252af1  =   multi-arch     14.0 MiB 6m       
+  main-7c1e90ab              d40c88e1b0a9      image          14.0 MiB 22m      
+  cache                      -                 -                     - 21d      
+
+
+
+
+ 4 of 148 tags
+┌─ latest  multi-arch ─────────────────────────────────────────────────────────┐
+│ digest      sha256:a1db7d252af1ecd2c369e228d5503be7521bf428cfd2800271531e63… │
+│ by tag      $ docker pull registry.gitlab.com/shop/shop-api:latest           │
+│ by digest   $ docker pull registry.gitlab.com/shop/shop-api@sha256:a1db7d25… │
+│                                                                              │
+│ y copy pull by tag   Y copy pull by digest                                   │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘

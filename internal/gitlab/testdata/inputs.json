@@ -1,0 +1,40 @@
+{
+  "data": {
+    "project": {
+      "ciPipelineCreationInputs": [
+        {
+          "name": "environment",
+          "type": "STRING",
+          "description": "Target deployment environment",
+          "default": "staging",
+          "required": true,
+          "options": ["staging", "production"]
+        },
+        {
+          "name": "replicas",
+          "type": "NUMBER",
+          "description": "Replica count",
+          "default": 3,
+          "required": false,
+          "options": null
+        },
+        {
+          "name": "dry_run",
+          "type": "BOOLEAN",
+          "description": "Skip actual deploy",
+          "default": true,
+          "required": false,
+          "options": null
+        },
+        {
+          "name": "regions",
+          "type": "ARRAY",
+          "description": "Target regions",
+          "default": ["eu-west", "us-east"],
+          "required": true,
+          "options": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"data":{"project":{"pipelines":{"nodes":[
+{"id":"gid://gitlab/Ci::Pipeline/1428","iid":"212","status":"RUNNING","ref":"main","sha":"a1f3c9e3d4b5a6978877665544332211aabbccdd","source":"push","duration":252,"createdAt":"2026-11-27T09:15:00Z","path":"/acme/shop/shop-api/-/pipelines/1428","commit":{"title":"feat: add rate limiter"},"user":{"username":"mert"},"stages":{"nodes":[{"name":"build","status":"success"},{"name":"test","status":"success"},{"name":"deploy","status":"running"},{"name":"verify","status":"created"}]}},
+{"id":"gid://gitlab/Ci::Pipeline/1427","iid":"211","status":"FAILED","ref":"fix/login","sha":"0b9e8d7c6a5f4e3d2c1b0a99887766554433221100","source":"merge_request_event","duration":98,"createdAt":"2026-11-27T08:40:00Z","path":"/acme/shop/shop-api/-/pipelines/1427","commit":{"title":"fix: login redirect"},"user":{"username":"deniz"},"stages":{"nodes":[{"name":"build","status":"success"},{"name":"test","status":"failed"}]}}
+]}}}}

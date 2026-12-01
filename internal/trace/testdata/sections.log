@@ -1,0 +1,13 @@
+Running with gitlab-runner 17.0
+[0Ksection_start:1000:prepare_executor[collapsed=true][0K[36;1mPreparing the "docker" executor[0;m
+Using Docker executor
+[0Ksection_start:1001:pull[0KPulling image
+pulling layer
+[0Ksection_end:1004:pull[0K[0Ksection_end:1005:prepare_executor[0K
+[0Ksection_start:1005:step_script[0K[32;1m$ make test[0;m
+ok  	pkg	0.1s
+stray
+[0Ksection_end:1020:nope[0K
+after-unknown
+[0Ksection_end:1030:step_script[0K
+Job succeeded

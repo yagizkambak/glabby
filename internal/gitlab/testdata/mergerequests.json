@@ -1,0 +1,95 @@
+{
+  "data": {
+    "currentUser": { "username": "alice" },
+    "project": {
+      "mergeRequests": {
+        "nodes": [
+          {
+            "iid": "52",
+            "title": "chore(cart): scaffold models and client stubs",
+            "draft": false,
+            "author": { "username": "aylin" },
+            "sourceBranch": "46-cart-scaffold",
+            "targetBranch": "main",
+            "headPipeline": {
+              "id": "gid://gitlab/Ci::Pipeline/3221010411",
+              "iid": "132",
+              "status": "SUCCESS",
+              "ref": "refs/merge-requests/52/head",
+              "sha": "2099cddd2d2a20e8204e08e3c1510acb1bc55bd6",
+              "source": "merge_request_event",
+              "duration": 251,
+              "createdAt": "2026-11-28T09:41:18Z",
+              "path": "/acme/shop/shop-api/-/pipelines/3221010411",
+              "stages": {
+                "nodes": [
+                  { "name": "build", "status": "success" },
+                  { "name": "test", "status": "success" },
+                  { "name": "analyze", "status": "success" }
+                ]
+              }
+            },
+            "approvalsRequired": 2,
+            "approvedBy": {
+              "count": 1,
+              "nodes": [
+                { "username": "alice" }
+              ]
+            },
+            "detailedMergeStatus": "MERGEABLE",
+            "resolvableDiscussionsCount": 5,
+            "resolvedDiscussionsCount": 2,
+            "squashOnMerge": true,
+            "squashReadOnly": false,
+            "shouldRemoveSourceBranch": null,
+            "forceRemoveSourceBranch": true,
+            "diffStatsSummary": {
+              "additions": 410,
+              "deletions": 20,
+              "fileCount": 9
+            },
+            "labels": {
+              "nodes": [
+                { "title": "agent::bot" },
+                { "title": "area::gitlab" },
+                { "title": "type::chore" }
+              ]
+            },
+            "updatedAt": "2026-11-28T09:46:13Z",
+            "webUrl": "https://gitlab.com/acme/shop/shop-api/-/merge_requests/52"
+          },
+          {
+            "iid": "51",
+            "title": "Draft: docs: update checkout readme",
+            "draft": true,
+            "author": { "username": "aylin" },
+            "sourceBranch": "44-checkout-docs",
+            "targetBranch": "main",
+            "headPipeline": null,
+            "approvalsRequired": 0,
+            "approvedBy": { "count": 0, "nodes": [] },
+            "detailedMergeStatus": "DRAFT_STATUS",
+            "resolvableDiscussionsCount": 0,
+            "resolvedDiscussionsCount": 0,
+            "diffStatsSummary": {
+              "additions": 6,
+              "deletions": 5,
+              "fileCount": 2
+            },
+            "labels": {
+              "nodes": [
+                { "title": "area::docs" }
+              ]
+            },
+            "updatedAt": "2026-11-28T09:39:00Z",
+            "webUrl": "https://gitlab.com/acme/shop/shop-api/-/merge_requests/51"
+          }
+        ],
+        "pageInfo": {
+          "endCursor": "eyJ1cGRhdGVkX2F0IjoiMjAyNi0xMS0yOCAwOTozOTowMCJ9",
+          "hasNextPage": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+ state open    author any    reviewer any    label any                                                        / search
+  MR     TITLE                                AUTHOR     SOURCE            PIPELINE    APPROVALS   MERGE          AGE 
+▌ !52    feat(cart): group the items of one … mert       46-cart-seller    ✓ passed    ●○ 1/2      ✓ mergeable    4m  
+  !51    Draft: docs: describe the returns p… mert       44-returns-docs   -           -           ⊘ draft        2h  
+  !50    feat(ui): a very long merge request… ayse       feature/very-lon… ◐ running   ○ 0/1       ◐ ci running   1d  
+  !49    fix: flaky test                      bob        fix/flaky         ✕ failed    -           ✕ ci failed    3h  
+  !48    refactor: pull out helpers           carol      refactor/helpers  -           -           ○ 3 threads    2d  
+  !47    fix: merge conflict                  dave       fix/conflict      -           -           ✕ conflict     3d  
+
+
+
+
+
+
+
+
+
+┌─ !52 · mert · updated 4m ago ──────────────────────────────────────────────────────────────────────────────────────┐
+│  ✓ mergeable  feat(cart): group the items of one seller in it                                                      │
+│ branch    46-cart-seller → main   changes   +410 −20 · 9 files                                                     │
+│ pipeline  passed #132  ●─●─●   approvals ●○ 1/2                                                                    │
+│ — ready to merge                                                                                                   │
+│ labels     team::platform   area::gitlab   type::chore                                                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

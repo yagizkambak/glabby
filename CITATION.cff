@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "glabby"
+abstract: "A keyboard-first terminal UI for GitLab: pipelines with their stage and job graph, live job logs, run/retry/cancel/play, merge requests, deployments, schedules, runners, packages and container images."
+authors:
+  - family-names: "Küçükkambak"
+    given-names: "Yağız"
+version: "0.9.0-preview"
+date-released: "2026-11-29"
+license: Apache-2.0
+repository-code: "https://gitlab.com/yagizkambak/glabby"
+keywords:
+  - gitlab
+  - ci-cd
+  - tui
+  - terminal
+  - bubbletea

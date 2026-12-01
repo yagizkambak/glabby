@@ -1,0 +1,13 @@
+┌─ help improve glabby? ───────────────────────────────────────────────┐
+│ Send anonymous usage counts once a day. Off unless you say yes.      │
+│                                                                      │
+│ sent   random install id · version · os/arch · daily counts          │
+│        of screens opened and actions used · active theme             │
+│ never  IP address · tokens · hosts · project, branch, MR or          │
+│        job names · logs · usernames · e-mail                         │
+│                                                                      │
+│ see it glabby telemetry show                                         │
+│ change config set-telemetry on|off  ·  DO_NOT_TRACK=1 always wins    │
+│                                                                      │
+│                      > [ n  no thanks ] <    [ y  yes, send counts ] │
+└──────────────────────────────────────────────────────────────────────┘

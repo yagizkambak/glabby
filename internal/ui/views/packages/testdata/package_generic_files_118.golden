@@ -1,0 +1,25 @@
+┌─ versions 2 ─────────────────────────┐ ┌─ files 4 ─────────────────────────────────────────────────────────────────┐
+│   VERSION          PUBLISHED         │ │   FILE                                                 SIZE  SHA-256      │
+│ ▌ 3.0.1            1d                │ │   shop-cli_linux_amd64.tar.gz                       4.6 MiB  caf90169eefa │
+│   3.0.0            12d               │ │ ▌ shop-cli_darwin_arm64.tar.gz                      4.3 MiB  26ce1a1580f6 │
+│                                      │ │   shop-cli_windows_amd64.zip                        4.8 MiB  340d60039281 │
+│                                      │ │   checksums.txt                                       714 B  -            │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+│                                      │ │                                                                           │
+└──────────────────────────────────────┘ └───────────────────────────────────────────────────────────────────────────┘
+┌─ install ──────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│  curl                                                                                                              │
+│                                                                                                                    │
+│ $ printf 'user = "__token__:%s"\n' "$GITLAB_TOKEN" | curl -fL -K - -o shop-cli-3.0.1-shop-cli_darwin_arm64.tar.gz  │
+│   https://gitlab.com/api/v4/projects/4711/packages/generic/shop-cli/3.0.1/shop-cli_darwin_arm64.tar.gz             │
+│                                                                                                                    │
+│ y copy   d download   tab pick the file                                                                            │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

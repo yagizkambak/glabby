@@ -1,0 +1,30 @@
+ tier all    state all    name all                                      / search
+  ENVIRONMENT     STATE         LAST DEPLOYMENT  REF             WHEN   APPROVAL
+▌ production      ✓ available   ⚑ #812 blocked   main a1b2c3d4   2h     ⚑ 2     
+  staging         ✓ available   ✓ #700 success   devel… aaaa1111 5m     —       
+  review/feat-x   ⊘ stopped     ✓ #600 success   feat/x bbbb2222 3d     —       
+  dev             ◐ deploying   ◐ #500 running   main cccc3333   1m     —       
+
+
+
+
+
+
+
+
+
+
+
+┌─ production · deployments ─────────────────────────────────── enter job log ─┐
+│   #812  ⚑ blocked  main a1b2c3d4                 2h  ← waits for 1 approvals │
+│   #811  ✓ success  main b2c3d4e5                 18h ◆ live now              │
+│   #810  ✓ success  main 9d8e7f60                 2d                          │
+│   #809  ✕ failed   main 0a0b0c0d                 3d                          │
+│   #808  ✓ success  main 11223344                 4d                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+┌─ approval ───────────────────────────────────────────────────────────────────┐
+│ required 2 approvals from release-managers                                   │
+│ approved 1 of 2                                                              │
+│ waiting deploy #812 · main a1b2c3d4                                          │
+│ a approve  x reject with comment                                             │
+└──────────────────────────────────────────────────────────────────────────────┘

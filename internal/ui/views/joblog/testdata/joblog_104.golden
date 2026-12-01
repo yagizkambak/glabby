@@ -1,0 +1,10 @@
+ ◐ running  unit #104  stage test  runner runner-1  duration 1:23                               ‖ paused
+○ prepare › ○ script                                                       trace 0.3 KB        █ +0.3 KB
+────────────────────────────────────────────────────────────────────────────────────────────────────────
+▌1 Running with gitlab-runner 17.0
+ 2 ▾ Preparing the "docker" executor ────────────────────────────────────────────────────────────── 0:05
+ 3   Using Docker executor
+ 4 ▾ $ make test ────────────────────────────────────────────────────────────────────────────────── 0:25
+ 5   ok      pkg    0.1s
+ 6   PASS pkg two
+ 7 PASS Job succeeded

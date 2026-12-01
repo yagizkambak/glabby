@@ -1,0 +1,19 @@
+ scope project   registry.gitlab.com/shop/shop-api                                                   S scope  / search
+  REPOSITORY                                                             TAGS CLEANUP        CREATED          UPDATED 
+▌ shop-api                                                                148 -              2025-03-02       6m      
+  shop-api/worker                                                          96 -              2025-03-02       6m      
+  go-ci                                                                     1 -              2025-03-02       19h     
+  shop-web                                                                211 scheduled      2025-03-02       2d      
+  legacy-import                                                             4 -              2025-03-02       365d    
+
+
+
+ 5 of 5 repositories
+┌─ shop-api ─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ image       registry.gitlab.com/shop/shop-api                                                                      │
+│ tags        148                                                                                                    │
+│ cleanup     -                                                                                                      │
+│ updated     6m ago                                                                                                 │
+│                                                                                                                    │
+│ enter tags                                                                                                         │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

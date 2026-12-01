@@ -1,0 +1,49 @@
+[
+  {
+    "id": 15625004550,
+    "status": "running",
+    "stage": "test",
+    "name": "lint",
+    "ref": "main",
+    "tag": false,
+    "coverage": null,
+    "allow_failure": false,
+    "created_at": "2026-11-28T09:46:14.295Z",
+    "started_at": "2026-11-28T09:46:15.786Z",
+    "finished_at": null,
+    "duration": 141.666073265,
+    "queued_duration": 1.075132,
+    "pipeline": {
+      "id": 3473302222,
+      "iid": 133,
+      "project_id": 4242424,
+      "sha": "0865f5ca0ecd23ab4049868abae8131ba507bb8d",
+      "ref": "main",
+      "status": "running"
+    }
+  },
+  {
+    "id": 18414405773,
+    "status": "failed",
+    "stage": "test",
+    "name": "test",
+    "ref": "main",
+    "tag": false,
+    "coverage": 82.6,
+    "allow_failure": false,
+    "failure_reason": "script_failure",
+    "created_at": "2026-11-28T09:46:14.295Z",
+    "started_at": "2026-11-28T09:46:37.535Z",
+    "finished_at": "2026-11-28T09:47:10.703Z",
+    "duration": 33.168663,
+    "queued_duration": 0.227308,
+    "pipeline": {
+      "id": 3473302222,
+      "iid": 133,
+      "project_id": 4242424,
+      "sha": "0865f5ca0ecd23ab4049868abae8131ba507bb8d",
+      "ref": "main",
+      "status": "running"
+    }
+  }
+]

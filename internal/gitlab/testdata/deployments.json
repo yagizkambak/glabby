@@ -1,0 +1,45 @@
+[
+  {
+    "id": 8120,
+    "iid": 812,
+    "ref": "main",
+    "sha": "2099cddd2d2a20e8204e08e3c1510acb1bc55bd6",
+    "status": "blocked",
+    "created_at": "2026-11-28T09:10:00.000Z",
+    "user": {
+      "id": 1000002,
+      "username": "aylin"
+    },
+    "deployable": {
+      "id": 14306840045,
+      "pipeline": {
+        "id": 3473302222
+      }
+    },
+    "approvals": [
+      { "status": "approved" }
+    ]
+  },
+  {
+    "id": 8110,
+    "iid": 811,
+    "ref": "main",
+    "sha": "54e40fa0659c5f01e60f02453908f607c30243c0",
+    "status": "success",
+    "created_at": "2026-11-27T18:00:00.000Z",
+    "user": {
+      "id": 1002,
+      "username": "alice"
+    },
+    "deployable": {
+      "id": 19222215198,
+      "pipeline": {
+        "id": 3012524630
+      }
+    },
+    "approvals": [
+      { "status": "approved" },
+      { "status": "approved" }
+    ]
+  }
+]

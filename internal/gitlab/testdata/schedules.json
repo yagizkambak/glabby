@@ -1,0 +1,51 @@
+{
+  "data": {
+    "project": {
+      "pipelineSchedules": {
+        "pageInfo": { "hasNextPage": false },
+        "nodes": [
+          {
+            "id": "gid://gitlab/Ci::PipelineSchedule/401",
+            "description": "Nightly build",
+            "cron": "0 3 * * *",
+            "cronTimezone": "Europe/Istanbul",
+            "ref": "main",
+            "active": true,
+            "nextRunAt": "2026-11-29T00:00:00Z",
+            "owner": { "username": "aylin" },
+            "lastPipeline": {
+              "id": "gid://gitlab/Ci::Pipeline/3221010411",
+              "iid": "132",
+              "status": "SUCCESS",
+              "ref": "main",
+              "sha": "2099cddd2d2a20e8204e08e3c1510acb1bc55bd6",
+              "source": "schedule",
+              "duration": 180,
+              "createdAt": "2026-11-28T00:00:05Z",
+              "path": "/acme/shop/shop-api/-/pipelines/3221010411",
+              "stages": { "nodes": [] }
+            },
+            "variables": {
+              "nodes": [
+                { "key": "DEPLOY_ENV" },
+                { "key": "API_SECRET" }
+              ]
+            }
+          },
+          {
+            "id": "gid://gitlab/Ci::PipelineSchedule/402",
+            "description": "Weekly cleanup",
+            "cron": "0 6 * * 1",
+            "cronTimezone": "UTC",
+            "ref": "main",
+            "active": false,
+            "nextRunAt": null,
+            "owner": { "username": "alice" },
+            "lastPipeline": null,
+            "variables": { "nodes": [] }
+          }
+        ]
+      }
+    }
+  }
+}

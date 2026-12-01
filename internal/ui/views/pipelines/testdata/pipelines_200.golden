@@ -1,0 +1,23 @@
+ ref all    status all    source all    author all                                                                                                                                              / search
+  STATUS       PIPELINE     REF                           TITLE                                                                       COMMIT    AUTHOR               SOURCE   STAGES    DURATION CREATED
+▌ ◐ running    #1042        main                          feat: live pipeline list                                                    a1b2c3d4  aylin                push     ●─◐─○     1:23     4m     
+  ✕ failed     #1041        fix/very-long-branch-name-th… fix: flaky test                                                             e5f6a7b8  ayse                 mr       ●─●─○     4:05     2h     
+  ✓ passed     #3000001123  main                          chore: bump deps                                                            c9d0e1f2  aylin                schedule ●─●─▶     10:12    1d     
+
+
+
+
+
+
+
+
+
+
+
+
+3 of 3 pipelines
+┌─ #1042 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ feat: live pipeline list                                                                                                                                                                             │
+│ author aylin   commit a1b2c3d4   ref main   source push   created 4m ago                                                                                                                             │
+│ enter graph   r retry   c cancel                                                                                                                                                                     │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

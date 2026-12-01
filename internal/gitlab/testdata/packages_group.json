@@ -1,0 +1,122 @@
+{
+ "data": {
+  "group": {
+   "packages": {
+    "count": 4,
+    "pageInfo": {
+     "hasNextPage": false,
+     "endCursor": "eyJjcmVhdGVkX2F0IjoiMjAyNi0wMS0wMSAwOTowMDowMCIsImlkIjoiNzAwMDAwMDEifQ"
+    },
+    "nodes": [
+     {
+      "id": "gid://gitlab/Packages::Npm::Package/7100004",
+      "name": "@acme/ui",
+      "version": "2.4.1",
+      "packageType": "NPM",
+      "status": "DEFAULT",
+      "statusMessage": null,
+      "createdAt": "2026-03-12T10:00:00Z",
+      "project": {
+       "id": "gid://gitlab/Project/4100201",
+       "fullPath": "acme/web/ui"
+      },
+      "tags": {
+       "nodes": [
+        {
+         "name": "latest"
+        },
+        {
+         "name": "next"
+        }
+       ]
+      },
+      "pipelines": {
+       "nodes": [
+        {
+         "iid": "130",
+         "ref": "main",
+         "user": {
+          "username": "dev-ann"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://gitlab/Packages::Pypi::Package/7100003",
+      "name": "acme-sdk",
+      "version": "0.9.0",
+      "packageType": "PYPI",
+      "status": "ERROR",
+      "statusMessage": "Package file is corrupt",
+      "createdAt": "2026-03-11T08:15:00Z",
+      "project": {
+       "id": "gid://gitlab/Project/4100202",
+       "fullPath": "acme/sdk"
+      },
+      "tags": {
+       "nodes": []
+      },
+      "pipelines": {
+       "nodes": [
+        {
+         "iid": "125",
+         "ref": "release",
+         "user": {
+          "username": "dev-bob"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://gitlab/Packages::Generic::Package/7100002",
+      "name": "app-cli",
+      "version": "1.2.0",
+      "packageType": "GENERIC",
+      "status": "DEFAULT",
+      "statusMessage": null,
+      "createdAt": "2026-03-10T09:30:00Z",
+      "project": {
+       "id": "gid://gitlab/Project/4100200",
+       "fullPath": "acme/tools/app"
+      },
+      "tags": {
+       "nodes": []
+      },
+      "pipelines": {
+       "nodes": [
+        {
+         "iid": "120",
+         "ref": "v1.2.0",
+         "user": {
+          "username": "dev-ann"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "gid://gitlab/Packages::Helm::Package/7100001",
+      "name": "acme-chart",
+      "version": "3.0.0",
+      "packageType": "HELM",
+      "status": "DEFAULT",
+      "statusMessage": null,
+      "createdAt": "2026-03-01T12:00:00Z",
+      "project": {
+       "id": "gid://gitlab/Project/4100203",
+       "fullPath": "acme/deploy/charts"
+      },
+      "tags": {
+       "nodes": []
+      },
+      "pipelines": {
+       "nodes": []
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+ failed 2   running 1   pending 1   manual 1   all 7        1-5 status  / search
+  STATUS      JOB              PIPELINE REF    REASON               DUR     AGE 
+▌ ✕ failed    lint             #97      !38    runner system failu… 0:32    10m 
+  ○ failed*   sonarqube        #97      main   allowed failure      0:32    10m 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+┌─ lint · #97 ─────────────────────────────────────────────────────────────────┐
+│ failure There has been a runner system failure, please try again             │
+│ pipeline #97 !38   stage test   runner Docker Desktop Runner                 │
+│ history ✓ ✓ ✕                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,12 @@
+╭──────────────────────────────────────────────────────────────────╮
+│ Download artifact                        package #18455 ✓ passed │
+│                                                                  │
+│   FILE                       TYPE             SIZE  EXPIRES      │
+│ ▌ artifacts.zip              archive      84.2 MiB  in 3 days    │
+│   test-results.xml.gz        junit        17.2 KiB  in 3 days    │
+│   coverage.xml.gz            cobertura    41.0 KiB  expired      │
+│                                                                  │
+│ → ~/Downloads/shop-api-package-18455.zip                         │
+│                                                                  │
+│ [enter] Download   [j/k] Select   [esc] Close                    │
+╰──────────────────────────────────────────────────────────────────╯
